@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar Dumplings</title>
+  <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../shop.css">
+</head>
+
+<body class="shop-page" data-product-name-es="Dumplings de camarón" data-product-name-en="Shrimp Dumplings">
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../img/logo.jpg" alt="Logo">
+      <span><a href="../index.html">DUMPLING WONG</a></span>
+    </div>
+
+    <ul>
+      <li><a href="../index.html#menu" data-i18n="nav_menu">MENÚ</a></li>
+      <li><a href="../index.html#menu" data-i18n="nav_order">ORDENAR</a></li>
+    </ul>
+
+    <div class="lang-switcher">
+      <label for="languageSelect" class="lang-label" data-i18n="lang_label">Idioma</label>
+      <select id="languageSelect" aria-label="Selector de idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </nav>
+
+  <section class="shop-section">
+    <div class="shop-container">
+      <div class="shop-left-column">
+        <div class="shop-image">
+          <img src="../img/camaron.jpg" alt="Dumplings de camarón">
+        </div>
+
+        <div class="dish-description-inline">
+          <h2 data-i18n="shop_desc_title">Descripción del platillo</h2>
+          <p
+            data-i18n-es="Nuestros dumplings de camarón están rellenos con camarón fresco sazonado con ajo, jengibre y cebollín. Se sellan a la plancha para lograr una base dorada y crujiente, y se terminan al vapor para mantener un interior jugoso y suave en cada bocado."
+            data-i18n-en="Our shrimp dumplings are filled with fresh shrimp seasoned with garlic, ginger, and scallions. They are pan-seared for a golden, crispy base and then steamed to keep every bite juicy and tender."
+          >
+            Nuestros dumplings de camarón están rellenos con camarón fresco sazonado con ajo, jengibre y cebollín. Se sellan a la plancha para lograr una base dorada y crujiente, y se terminan al vapor para mantener un interior jugoso y suave en cada bocado.
+          </p>
+        </div>
+      </div>
+
+      <div class="shop-info">
+        <h1>Dumplings de camarón</h1>
+
+        <div class="rating">★★★★★ <span>(4.9)</span></div>
+
+        <div class="price-box">
+          <span class="old-price">$199</span>
+          <span class="price" id="price">$149</span>
+          <span class="discount">25% OFF</span>
+        </div>
+
+        <p class="shipping-free">Envío gratis disponible</p>
+
+        <div class="quantity-box">
+          <span>Cantidad:</span>
+          <button onclick="changeQty(-1)">-</button>
+          <span id="quantity">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+
+        <div class="shipping-method">
+          <h3>Método de envío</h3>
+          <select id="shippingSelect" onchange="updateTotal()">
+            <option value="0">Envío estándar (Gratis)</option>
+            <option value="50">Envío express (+$50)</option>
+          </select>
+        </div>
+
+        <div class="order-details">
+          <h3 data-i18n="shop_billing_title">Información de facturación y envío</h3>
+          <p class="order-details-intro" data-i18n="shop_billing_intro">Completa tus datos para preparar la entrega y la confirmación de compra.</p>
+          <div class="order-details-grid">
+            <input type="text" id="billingName" data-i18n-placeholder="shop_field_full_name" placeholder="Nombre completo">
+            <input type="email" id="billingEmail" data-i18n-placeholder="shop_field_email" placeholder="Correo electrónico">
+            <input type="tel" id="billingPhone" data-i18n-placeholder="shop_field_phone" placeholder="Teléfono">
+            <input type="text" id="shippingAddress" data-i18n-placeholder="shop_field_address" placeholder="Dirección de entrega">
+            <input type="text" id="shippingCity" data-i18n-placeholder="shop_field_city" placeholder="Ciudad y estado">
+            <input type="text" id="shippingZip" data-i18n-placeholder="shop_field_zip" placeholder="Código postal">
+          </div>
+        </div>
+
+        <div class="total-box">
+          <span>Total:</span>
+          <span id="total">$149</span>
+        </div>
+
+        <div class="buttons">
+          <button class="btn-buy" onclick="openPayment()">Comprar ahora</button>
+          <button onclick="addToCart()">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cart-floating" onclick="toggleCart()">
+    <span>🛒</span>
+    <span id="cartCount">0</span>
+  </div>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Tu carrito</h3>
+      <span onclick="toggleCart()">✖</span>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+      <span>Total: <span id="cartTotal">$0</span></span>
+      <button onclick="openPayment()">Proceder al pago</button>
+    </div>
+  </div>
+
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-content">
+      <h2>Finalizar compra</h2>
+      <p class="payment-note" data-i18n="shop_payment_note">La confirmación de compra se preparará con el correo que capturaste.</p>
+
+      <input type="text" id="cardName" placeholder="Nombre completo">
+      <input type="text" id="cardNumber" placeholder="Número de tarjeta">
+      <input type="text" id="cardDate" placeholder="MM/AA">
+      <input type="text" id="cardCVV" placeholder="CVV">
+
+      <button onclick="validatePayment()">Pagar</button>
+      <span class="close" onclick="closePayment()">Cancelar</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../script.js"></script>
+  <script>
+    basePrice = 149;
+
+    function addToCart() {
+      const shippingEl = document.getElementById("shippingSelect");
+      const shippingCost = shippingEl ? Number(shippingEl.value) || 0 : 0;
+      const itemPrice = basePrice * quantity + shippingCost;
+
+      cart.push({
+        name: "Dumplings de camarón",
+        price: itemPrice
+      });
+
+      updateCart();
+      showToast("Producto agregado al carrito");
+    }
+  </script>
+</body>
+</html>
+
+

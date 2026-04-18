@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ubicación - Dumpling Wong</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .map-page {
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(160deg, #fff8f2 0%, #f8efe6 100%);
+      }
+
+      .map-main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 16px;
+      }
+
+      .map-card {
+        margin: 1.5cm;
+        width: min(920px, 100%);
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .map-card iframe {
+        width: 100%;
+        height: 480px;
+        border: 0;
+        border-radius: 12px;
+      }
+
+      .map-back {
+        display: inline-block;
+        margin-top: 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="map-page">
+    <header class="hero-mapa">
+      <nav class="navbar">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo" />
+          <span><a href="index.html">DUMPLING WONG</a></span>
+        </div>
+
+        <div class="nav-search">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar dumplings..."
+            data-i18n-placeholder="search_placeholder"
+            onkeyup="filterProducts()"
+          />
+          <ul id="suggestions"></ul>
+        </div>
+
+        <ul>
+          <li><a href="index.html" data-i18n="nav_menu">MENÚ</a></li>
+          <li><a href="mapa_local.html" data-i18n="nav_map">MAPA Y LOCAL</a></li>
+        </ul>
+
+        <div class="lang-switcher">
+          <label for="languageSelect" class="lang-label" data-i18n="lang_label">Idioma</label>
+          <select id="languageSelect" aria-label="Selector de idioma">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+
+    <main class="map-main">
+      <section class="map-card">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3795.401915509516!2d-93.36896502575988!3d17.960028586058225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ec211a7bf23685%3A0x4e7dc0d567b4e672!2sUniversidad%20Popular%20de%20la%20Chontalpa!5e0!3m2!1ses-419!2smx!4v1771651103159!5m2!1ses-419!2smx"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <a class="map-back" href="index.html" data-i18n="map_back">&larr; Volver al inicio</a>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

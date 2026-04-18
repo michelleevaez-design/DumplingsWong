@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dumpling Wong</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="navbar">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Logo" />
+          <span>DUMPLING WONG</span>
+        </div>
+
+        <div class="nav-search">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar dumplings..."
+            data-i18n-placeholder="search_placeholder"
+            onkeyup="filterProducts()"
+          />
+          <ul id="suggestions"></ul>
+        </div>
+
+        <ul>
+          <li><a href="#menu" data-i18n="nav_menu">MENÚ</a></li>
+          <li><a href="mapa_local.html" data-i18n="nav_map">MAPA Y LOCAL</a></li>
+        </ul>
+
+        <div class="lang-switcher">
+          <label for="languageSelect" class="lang-label" data-i18n="lang_label">Idioma</label>
+          <select id="languageSelect" aria-label="Selector de idioma">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+      </nav>
+
+      <button id="heroPrev" class="hero-arrow left" onclick="prevHero()">
+        &#10094;
+      </button>
+      <button id="heroNext" class="hero-arrow right" onclick="nextHero()">
+        &#10095;
+      </button>
+
+      <div class="hero-content">
+        <h1>DUMPLING WONG</h1>
+        <h2 data-i18n="hero_subtitle">El rey de los dumplings</h2>
+        <p data-i18n="hero_location">Huimanguillo, Tabasco</p>
+      </div>
+    </header>
+
+    <section class="about-us" id="quienes-somos">
+      <div class="about-us-content">
+        <h2 data-i18n="about_title">¿Quiénes Somos?</h2>
+        <p data-i18n="about_text">
+          En Dumpling Wong somos un equipo apasionado por compartir el auténtico sabor de los dumplings
+          con nuestra comunidad. Combinamos recetas tradicionales con ingredientes frescos para crear
+          platillos llenos de sabor, calidad y calidez en cada orden. Nuestro objetivo es que cada visita
+          se sienta como una experiencia deliciosa, cercana y memorable.
+        </p>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2 data-i18n="menu_title">Nuestro Menú</h2>
+
+      <div class="menu-carousel">
+        <button class="arrow left" onclick="prevSlide()">❮</button>
+
+        <div class="cards-wrapper">
+          <div class="cards">
+            <div class="card">
+              <a href="seccion/shop_camaron.html"><img src="img/camaron.jpg" alt="Dumplings de camarón" /></a>
+              <h3><a href="seccion/shop_camaron.html" data-i18n="card_camaron">Dumplings de Camarón</a></h3>
+              <div class="card-price">
+                <span class="price-old">$199</span>
+                <span class="price-current">$149</span>
+                <span class="price-badge">25% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_res.html"><img src="img/res.jpg" alt="Dumplings de res" /></a>
+              <h3><a href="seccion/shop_res.html" data-i18n="card_res">Dumplings de res</a></h3>
+              <div class="card-price">
+                <span class="price-old">$199</span>
+                <span class="price-current">$149</span>
+                <span class="price-badge">25% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_cerdo.html"><img src="img/cerdo.jpg" alt="Dumplings de cerdo" /></a>
+              <h3><a href="seccion/shop_cerdo.html" data-i18n="card_cerdo">Dumplings de cerdo</a></h3>
+              <div class="card-price">
+                <span class="price-old">$199</span>
+                <span class="price-current">$149</span>
+                <span class="price-badge">25% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_veganos.html"><img src="img/vegano.jpg" alt="Dumplings veganos" /></a>
+              <h3><a href="seccion/shop_veganos.html" data-i18n="card_veganos">Dumplings Veganos</a></h3>
+              <div class="card-price">
+                <span class="price-old">$189</span>
+                <span class="price-current">$139</span>
+                <span class="price-badge">26% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_pollo.html"><img src="img/pollo.jpg" alt="Dumplings de pollo" /></a>
+              <h3><a href="seccion/shop_pollo.html" data-i18n="card_pollo">Dumplings de Pollo</a></h3>
+              <div class="card-price">
+                <span class="price-old">$195</span>
+                <span class="price-current">$145</span>
+                <span class="price-badge">26% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_picantes.html"><img src="img/picantes.jpg" alt="Dumplings picantes" /></a>
+              <h3><a href="seccion/shop_picantes.html" data-i18n="card_picantes">Dumplings picantes</a></h3>
+              <div class="card-price">
+                <span class="price-old">$205</span>
+                <span class="price-current">$155</span>
+                <span class="price-badge">24% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_mixtos.html"><img src="img/mixtos.jpg" alt="Dumplings mixtos" /></a>
+              <h3><a href="seccion/shop_mixtos.html" data-i18n="card_mixtos">Dumplings mixtos</a></h3>
+              <div class="card-price">
+                <span class="price-old">$209</span>
+                <span class="price-current">$159</span>
+                <span class="price-badge">24% OFF</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <a href="seccion/shop_caldo.html"><img src="img/caldo.jpg" alt="Dumplings en caldo" /></a>
+              <h3><a href="seccion/shop_caldo.html" data-i18n="card_caldo">Dumplings en caldo</a></h3>
+              <div class="card-price">
+                <span class="price-old">$199</span>
+                <span class="price-current">$149</span>
+                <span class="price-badge">25% OFF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="arrow right" onclick="nextSlide()">❯</button>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonios">
+      <div class="testimonials-inner">
+        <div class="testimonials-heading">
+          <p class="testimonials-kicker" data-i18n="testimonials_kicker">Lo que dice la gente</p>
+          <h2 data-i18n="testimonials_title">Testimonios de nuestros clientes</h2>
+          <p class="testimonials-intro" data-i18n="testimonials_intro">
+            Opiniones reales de clientes que ya probaron nuestros dumplings favoritos.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+            <p
+              class="testimonial-text"
+              data-i18n-es="Los dumplings de camarón llegaron súper calientes y con muchísimo sabor. La masa estaba suave y el relleno bien jugoso."
+              data-i18n-en="The shrimp dumplings arrived piping hot and full of flavor. The dough was soft and the filling was really juicy."
+            >
+              Los dumplings de camarón llegaron súper calientes y con muchísimo sabor. La masa estaba suave y el relleno bien jugoso.
+            </p>
+            <div class="testimonial-meta">
+              <strong
+                data-i18n-es="Mariana G."
+                data-i18n-en="Mariana G."
+              >Mariana G.</strong>
+              <span
+                data-i18n-es="Favorito: Dumplings de camarón"
+                data-i18n-en="Favorite: Shrimp Dumplings"
+              >Favorito: Dumplings de camarón</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+            <p
+              class="testimonial-text"
+              data-i18n-es="Pedí los dumplings mixtos para compartir y todos querían repetir. Se sienten caseros y la presentación está muy buena."
+              data-i18n-en="I ordered the mixed dumplings to share and everyone wanted more. They feel homemade and the presentation is great."
+            >
+              Pedí los dumplings mixtos para compartir y todos querían repetir. Se sienten caseros y la presentación está muy buena.
+            </p>
+            <div class="testimonial-meta">
+              <strong
+                data-i18n-es="Carlos T."
+                data-i18n-en="Carlos T."
+              >Carlos T.</strong>
+              <span
+                data-i18n-es="Favorito: Dumplings mixtos"
+                data-i18n-en="Favorite: Mixed Dumplings"
+              >Favorito: Dumplings mixtos</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="4.5 estrellas">★★★★☆</div>
+            <p
+              class="testimonial-text"
+              data-i18n-es="Los dumplings en caldo me sorprendieron bastante. Tienen un sabor reconfortante y se sienten perfectos para volver a pedir."
+              data-i18n-en="The dumplings in broth really surprised me. They have a comforting flavor and feel perfect to order again."
+            >
+              Los dumplings en caldo me sorprendieron bastante. Tienen un sabor reconfortante y se sienten perfectos para volver a pedir.
+            </p>
+            <div class="testimonial-meta">
+              <strong
+                data-i18n-es="Andrea R."
+                data-i18n-en="Andrea R."
+              >Andrea R.</strong>
+              <span
+                data-i18n-es="Favorito: Dumplings en caldo"
+                data-i18n-en="Favorite: Dumplings in Broth"
+              >Favorito: Dumplings en caldo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-layout">
+        <div class="footer-logo-box">
+          <img src="img/logo.jpg" alt="Logo Dumpling Wong" />
+        </div>
+
+        <div class="footer-main">
+          <p><strong>Dumpling Wong</strong></p>
+          <p data-i18n="footer_location">Ubicación: Carretera Cárdenas-Huimanguillo, 86556, Cárdenas, Tab.</p>
+          <p data-i18n="footer_phone">Teléfono: +52 998 100 4619</p>
+          <p data-i18n="footer_email">Correo: contacto@dumplingwong.com</p>
+
+          <h3 data-i18n="footer_contact">Contáctanos</h3>
+          <form action="#" method="post" class="footer-form">
+            <input type="text" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="footer_name_placeholder" required />
+            <input type="email" name="email" placeholder="Tu correo" data-i18n-placeholder="footer_email_placeholder" required />
+            <textarea name="mensaje" placeholder="Tu mensaje" data-i18n-placeholder="footer_message_placeholder" required></textarea>
+            <button type="submit" data-i18n="footer_send">Enviar</button>
+          </form>
+
+          <p class="footer-copy" data-i18n="footer_copy">© 2026 Dumpling Wong. Todos los derechos reservados.</p>
+          <div class="footer-legal">
+            <a href="documentos/Condiciones de Uso.pdf" download="Condiciones de Uso.pdf" data-i18n="footer_terms">Condiciones de uso</a>
+            <a href="documentos/POLÍTICA DE PRIVACIDAD.pdf" download="POLÍTICA DE PRIVACIDAD.pdf" data-i18n="footer_privacy">Políticas de privacidad</a>
+          </div>
+        </div>
+
+        <div class="footer-spacer" aria-hidden="true"></div>
+      </div>
+    </footer>
+
+    <aside class="time-widget" id="timeWidget" aria-live="polite">
+      <h4 data-i18n="widget_title">Info en Tiempo Real</h4>
+      <p><strong data-i18n="widget_hour">Hora:</strong> <span id="widgetHora">--:--:--</span></p>
+      <p><strong data-i18n="widget_day">Día:</strong> <span id="widgetDia">--</span></p>
+      <p><strong data-i18n="widget_season">Época:</strong> <span id="widgetEpoca">--</span></p>
+      <p><strong data-i18n="widget_zone">Zona geográfica:</strong> <span id="widgetZona">--</span></p>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
